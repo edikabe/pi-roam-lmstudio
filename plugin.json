@@ -1,0 +1,7 @@
+{
+	"name": "edikabe.lmstudio",
+	"title": "LM Studio",
+	"version": "0.2.0",
+	"description": "Inspect, load and unload local LM Studio models from Pi Roam.",
+	"requires": ["pi.environments"]
+}
