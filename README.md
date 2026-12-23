@@ -1,5 +1,7 @@
 # LM Studio
 
+[Browse all Pi Roam plugins by edikabe](https://edikabe.github.io/pi-roam-plugins/)
+
 See which models are on disk and which instances are in memory. Load a model with a context limit, check its settings against your Pi profile, or unload an instance to free memory. This plugin manages **local models**; it does not download models, delete files or register a chat provider.
 
 ## Quick start
