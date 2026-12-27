@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { messages, modelError } from "./messages.ts";
 // Only return the model limits; never expose keys, headers or other providers.
 export type Profile = { context: number; output?: number };
 export function limits(raw: string) {
@@ -22,11 +23,11 @@ export async function profiles() {
 		raw = await readFile(join(homedir(), ".config/pi/server/default/models.json"), "utf8");
 	} catch (e) {
 		if ((e as NodeJS.ErrnoException).code === "ENOENT") return new Map<string, Profile>();
-		throw Error("Configuration Pi inaccessible");
+		throw modelError(messages.message("profileAccess"));
 	}
 	try {
 		return limits(raw);
 	} catch {
-		throw Error("Configuration Pi illisible : vérifie models.json");
+		throw modelError(messages.message("profileInvalid"));
 	}
 }

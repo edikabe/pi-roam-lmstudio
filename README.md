@@ -1,15 +1,19 @@
 # LM Studio
 
-[Browse all Pi Roam plugins by edikabe](https://edikabe.github.io/pi-roam-plugins/)
+[Français](README.fr.md) · [Browse all Pi Roam plugins by edikabe](https://edikabe.github.io/pi-roam-plugins/)
 
 See which models are on disk and which instances are in memory. Load a model with a context limit, check its settings against your Pi profile, or unload an instance to free memory. This plugin manages **local models**; it does not download models, delete files or register a chat provider.
+
+## Language
+
+The panel follows Pi Roam’s language setting and browser preferences. English is the fallback. You can switch between English and French without losing the selected context or closing an unload confirmation. Counts, token limits and model sizes use local number formats. Model names, keys, instance IDs and error details supplied by LM Studio are not translated.
 
 ## Quick start
 
 1. Download a model in LM Studio. Start its local server on `127.0.0.1:1234` with the native `/api/v1/models` API available. The plugin does not send an API key. Use a trusted, single-user host and keep the server bound to loopback. If you require authentication, this version is not suitable.
 2. In **Plugins → Add plugin**, enter `git:github.com/edikabe/pi-roam-lmstudio`. Enable `pi.environments` and grant **Work** on **This device** only to trusted users and agents.
-3. In a local session, ask **“Create an LM Studio panel here and open it beside our conversation.”** Click **Afficher les modèles** (show models).
-4. Choose **Charger** (load) to put a model in memory. **Actualiser** refreshes the list after changes made in other apps. **Décharger → Confirmer** unloads one instance. **Annuler** cancels.
+3. In a local session, ask **“Create an LM Studio panel here and open it beside our conversation.”** Click **Show models**.
+4. Choose **Load** to put a model in memory. **Refresh** refreshes the list after changes made in other apps. **Unload → Confirm** unloads one instance. **Cancel** cancels.
 
 > Unloading affects every client of the LM Studio server, including active conversations. Check that nobody is using the instance first. The panel asks for confirmation; tool calls do not show this dialog.
 

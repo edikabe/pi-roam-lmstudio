@@ -23,7 +23,7 @@
 		"format": "biome check --write .",
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
 		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\"",
-		"test:panel": "node --test test/panel.test.mjs"
+		"test:panel": "node --disable-warning=ExperimentalWarning --import ./scripts/test-resolution.mjs --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=120000 test/panel.test.tsx"
 	},
 	"description": "Inspect, load and unload local LM Studio models from Pi Roam.",
 	"private": true,

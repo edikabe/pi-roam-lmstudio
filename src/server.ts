@@ -1,9 +1,10 @@
-import { type Ctx, defineFacet, forbidden, invalid, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
+import { type Ctx, defineFacet, forbidden, isChordError, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
 import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
 import { OneThing, Things, thingServer } from "@earendil-works/pi-roam/v1/server";
 import { machineAnswer, machineAvailable } from "@earendil-works/pi-roam/v1/server/environments";
 import * as api from "./client.ts";
 import { Server } from "./contract.ts";
+import { messages, modelError } from "./messages.ts";
 import { profiles } from "./profiles.ts";
 export default defineFacet((host) => {
 	let busy = false;
@@ -24,19 +25,20 @@ export default defineFacet((host) => {
 						),
 					)
 				)
-					throw forbidden("Accès à cette machine requis");
+					throw forbidden(messages("deviceRequired"), { message: messages.message("deviceRequired") });
 			}
 
 			async function run(ctx: Ctx<PiRoamPrincipal>, change?: () => Promise<void>) {
 				await check(ctx);
-				if (change && busy) throw invalid("args", "Opération en cours");
+				if (change && busy) throw modelError(messages.message("busy"));
 				if (change) busy = true;
 				try {
 					await change?.();
 					const limits = await profiles();
 					return JSON.stringify((await api.list()).map((m) => ({ ...m, pi: limits.get(m.key) })));
 				} catch (e) {
-					throw invalid("args", String(e));
+					if (isChordError(e)) throw e;
+					throw modelError(messages.message("failure", String(e)));
 				} finally {
 					if (change) busy = false;
 				}

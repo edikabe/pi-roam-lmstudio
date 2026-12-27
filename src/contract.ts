@@ -1,9 +1,7 @@
 import { editor, type IdOf, int, method, obj, str } from "@earendil-works/pi-roam/v1";
+import { messages } from "./messages.ts";
 import { lmstudio } from "./plugin.ts";
-export const messages = lmstudio.messages({
-	en: { title: "LM Studio", view: "Models", control: "Manage local models" },
-	fr: { title: "LM Studio", view: "Modèles", control: "Gérer les modèles locaux" },
-});
+export { messages };
 export const Preview = lmstudio.view("models");
 export const Server = lmstudio.thing("manager", {
 	version: 1,
