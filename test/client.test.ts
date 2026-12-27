@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { load, unload } from "../client.ts";
+import { load, unload } from "../src/client.ts";
 
 test("Validates the local catalog before changing memory", async (t) => {
 	const loaded_instances: { id: string }[] = [];
@@ -22,7 +22,7 @@ test("Validates the local catalog before changing memory", async (t) => {
 	]);
 });
 
-import { limits } from "../profiles.ts";
+import { limits } from "../src/profiles.ts";
 
 test("Local Pi limits win, without forwarding credentials", async (t) => {
 	const provider = {

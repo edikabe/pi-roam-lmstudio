@@ -25,9 +25,9 @@ test("Unload requires explicit inline approval even without native dialogs", asy
 		"esnext",
 		"--outDir",
 		dir,
-		"web.tsx",
+		"src/manager.tsx",
 	]);
-	const source = readFileSync(`${dir}/web.js`, "utf8");
+	const source = readFileSync(`${dir}/manager.js`, "utf8");
 	const js = source.slice(source.indexOf("function Screen("));
 	const Screen = Function(
 		"React",

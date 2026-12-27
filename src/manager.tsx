@@ -1,20 +1,10 @@
 import { Button } from "@earendil-works/elanor-react";
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { ErrorLine, MonitoringIcon, type ThingViewProps, thingPage, useAction } from "@earendil-works/pi-roam/v1/web";
+import { ErrorLine, type ThingViewProps, useAction } from "@earendil-works/pi-roam/v1/web";
 import { useState } from "react";
-import { messages, Preview, Server } from "./contract.ts";
-export default defineFacet((_host, self) => {
-	thingPage(self, Server, {
-		title: messages.message("title"),
-		icon: MonitoringIcon,
-		views: [{ id: Preview, title: messages.message("view"), area: "main", component: Screen, read: [] }],
-	});
-	self.contribute(Translations, messages.translations);
-});
-
 import type { Model } from "./client.ts";
+import type { Server } from "./contract.ts";
 
-function Screen({ held }: ThingViewProps<typeof Server, []>) {
+export function Screen({ held }: ThingViewProps<typeof Server, []>) {
 	const control = held.can.control;
 	const action = useAction(held);
 	const [models, set] = useState<Model[] | null>(null);
